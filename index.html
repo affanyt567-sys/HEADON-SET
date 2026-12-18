@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEADON SET | AFFAN KING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#151515;padding:22px;text-align:center;border-bottom:2px solid #ed1717}
+header h1{color:#ff2525;font-size:30px;margin:5px}
+header p{color:#aaa}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{background:#171717;border:1px solid #393939;border-radius:13px;padding:17px;margin:16px 0}
+h2{color:#ff3333}
+select,input{width:100%;padding:13px;background:#292929;color:white;border:1px solid #555;border-radius:8px;margin:9px 0}
+button{width:100%;padding:13px;background:#e51c23;color:white;border:0;border-radius:8px;font-weight:bold;margin-top:10px}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:12px 0}
+.stat strong{color:#ff4444}
+.note{color:#aaa;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🔥 HEADON SET</h1>
+<p>POWERED BY AFFAN KING</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🎮 Select Your Device</h2>
+<select id="device">
+<option value="infinix">Infinix</option>
+<option value="tecno">Tecno</option>
+<option value="samsung">Samsung</option>
+<option value="redmi">Redmi / Xiaomi</option>
+<option value="vivo">Vivo</option>
+<option value="oppo">Oppo</option>
+<option value="realme">Realme</option>
+<option value="other">Other Android</option>
+</select>
+<input id="model" placeholder="Enter your mobile model">
+<button onclick="showSettings()">GET SENSITIVITY</button>
+</div>
+
+<div class="card" id="results">
+<h2>🎯 Sensitivity Settings</h2>
+<p class="note">Choose your device to see a starting preset.</p>
+<div class="stat"><span>General</span><strong id="general">95</strong></div>
+<div class="stat"><span>Red Dot</span><strong id="red">90</strong></div>
+<div class="stat"><span>2X Scope</span><strong id="two">85</strong></div>
+<div class="stat"><span>4X Scope</span><strong id="four">80</strong></div>
+<div class="stat"><span>Sniper Scope</span><strong id="sniper">50</strong></div>
+<div class="stat"><span>Free Look</span><strong id="free">75</strong></div>
+<p class="note">These are sample starting values, not guaranteed best settings. Adjust them in-game to suit your device.</p>
+</div>
+
+<div class="card">
+<h2>🔴 RED DOT MACRO</h2>
+<p>Red Dot aim practice settings</p>
+<div class="stat"><span>Red Dot Sensitivity</span><strong>90</strong></div>
+<div class="stat"><span>Headshot Practice</span><strong>ON</strong></div>
+<div class="stat"><span>Drag Practice</span><strong>ON</strong></div>
+<p class="note">Practice manually in the training area. No automatic aiming or game-modifying macro is included.</p>
+</div>
+
+<div class="card">
+<h2>📱 About HEADON SET</h2>
+<p>All your gaming sensitivity presets in one place.</p>
+<p>Made by <strong style="color:red">AFFAN KING</strong></p>
+</div>
+
+</div>
+
+<footer>
+HEADON SET © 2026<br>
+AFFAN KING OFFICIAL
+</footer>
+
+<script>
+function showSettings(){
+ const device=document.getElementById('device').value;
+ const presets={
+ infinix:[95,90,85,80,50,75],
+ tecno:[94,89,84,79,50,75],
+ samsung:[92,88,83,78,48,73],
+ redmi:[95,90,85,80,50,75],
+ vivo:[94,89,84,79,50,74],
+ oppo:[93,88,83,78,49,74],
+ realme:[95,90,85,80,50,75],
+ other:[90,85,80,75,45,70]
+ };
+ const ids=['general','red','two','four','sniper','free'];
+ presets[device].forEach((v,i)=>{
+ document.getElementById(ids[i]).textContent=v;
+ });
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+  </html>
+  
